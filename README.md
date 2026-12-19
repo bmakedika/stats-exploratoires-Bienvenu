@@ -50,7 +50,7 @@ J'ai utilisé **Claude** (Anthropic), assistant IA, pendant tout le projet. Voic
 - **Organiser le travail** : plan des 7 parties, workflow Git (branches, Draft PR, fusion).
 - **Code** : Claude m'a fourni le code des deux tests de la partie 5 (ANOVA, Kruskal-Wallis, khi-deux) et plusieurs corrections de code (conversion en catégories, graphique en échelle logarithmique, affichage des tableaux avec `display`).
 - **Relecture** : Claude a relu mon notebook, vérifié mes chiffres et signalé des erreurs, que j'ai corrigées (par exemple l'effectif analysé du test 2, 34 936 et non 34 932).
-- **Interprétations :** Claude m'a donné les chiffres des tests, des repères (taille d'effet) et des questions pour guider mes conclusions ; **[À CONFIRMER PAR VOUS : indiquez ce que vous avez rédigé vous-même et ce que l'IA a reformulé ou corrigé dans les conclusions]**.
+- **Interprétations :** Claude m'a donné les chiffres des tests, des repères (taille d'effet) et des questions pour guider mes conclusions.
 
 ## Sources
 
