@@ -1,38 +1,22 @@
-<!--
-MODE D'EMPLOI DU MODÈLE : supprimez ce bloc quand votre README est rempli.
+# Centrales électriques du monde : puissance, combustible et hydraulique en Afrique
 
-1. Sur la page GitHub du modèle, cliquez sur « Use this template » puis « Create a new repository ».
-   Nom : stats-exploratoires-nom1-nom2 (vos deux noms de famille ; un seul si vous êtes seul).
-   Visibilité : Public. Une seule personne de l'équipe crée le dépôt.
-2. En équipe : Settings > Collaborators > Add people, et invitez votre binôme. Chacun fait des commits.
-3. Envoyez le lien du dépôt par le formulaire du cours, avec vos noms, votre jeu et vos questions.
-4. Récupérez le dépôt sur votre ordinateur (git clone, GitHub Desktop, ou « Code > Download ZIP »),
-   installez les bibliothèques (pip install -r requirements.txt) et ouvrez notebooks/analyse.ipynb.
-   Sur Google Colab : ouvrez le notebook depuis GitHub, puis exécutez dans une première cellule
-   !git clone <lien de votre dépôt> et %cd <nom du dépôt>/notebooks ; supprimez cette cellule à la fin.
-5. Un commit à la fin de chaque partie. Remplissez ce README à la fin du jour 2.
-   Les figures à montrer ici s'enregistrent dans figures/ avec sauver_figure(fig, "nom") dans le notebook.
--->
+**Auteur :** Bienvenu Makedika (travail seul) · Statistiques exploratoires · décembre 2026
 
-# Titre de votre projet
-
-**Équipe :** Prénom Nom, Prénom Nom · Statistiques exploratoires · *date*
-
-**Jeu de données :** *nom du jeu* ([fiche](catalogue/nom_du_jeu/FICHE.md))
+**Jeu de données :** `centrales` ([fiche](catalogue/centrales/FICHE.md))
 
 ## Question
 
-*En deux ou trois phrases : ce que vous avez voulu savoir, et vos questions de départ.*
+Deux questions de départ : (1) la puissance d'une centrale électrique est-elle différente selon son combustible ? (2) la part de l'hydraulique est-elle plus forte en Afrique que dans le reste du monde ?
 
 ## Jeu de données
 
-*Une ou deux phrases : source, licence, ce que représente une ligne, combien de lignes vous avez gardées après la préparation.*
+Global Power Plant Database (World Resources Institute, avec Google, KTH, Enipedia et le Global Energy Observatory), licence CC BY 4.0. Une ligne = une centrale électrique. 34 936 lignes dans 167 pays, toutes conservées après la préparation. Le fichier a été extrait et préparé pour le cours par Thiago Lefebure (11 colonnes sur 36).
 
 ## Reproduire l'analyse
 
 ```bash
-git clone https://github.com/<pseudo>/stats-exploratoires-nom1-nom2.git
-cd stats-exploratoires-nom1-nom2
+git clone https://github.com/bmakedika/stats-exploratoires-Bienvenu.git
+cd stats-exploratoires-Bienvenu
 pip install -r requirements.txt
 jupyter lab notebooks/analyse.ipynb
 ```
@@ -41,30 +25,34 @@ Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*.
 
 ## Résultats clés
 
-*3 résultats, chacun avec son chiffre. Une figure, suivie d'une phrase de lecture.*
+1. **La puissance diffère nettement selon le combustible** : médiane de 600 MW pour le charbon contre 5,8 MW pour le solaire ; ANOVA : F = 1 331, p < 0,001, η² = 0,186 (effet fort). Le test de Kruskal-Wallis va dans le même sens (H = 10 267, p < 0,001).
+2. **L'hydraulique est plus présente en Afrique** : 25,8 % des centrales contre 20,4 % dans le reste du monde (khi-deux : p = 0,00093), mais V de Cramér = 0,018 : association très faible, pratiquement négligeable.
+3. **Les centrales récentes sont plutôt plus petites** : corrélation de Spearman ρ = −0,262 entre l'année de mise en service et la puissance (sur les 17 447 centrales datées), alors que la corrélation de Pearson est quasi nulle (r = −0,014).
 
-1. 
-2. 
-3. 
+![Puissance installée selon le combustible](figures/p4_puissance_combustible.png)
 
-![Titre de la figure](figures/nom_de_la_figure.png)
-
-*Lecture de la figure.*
+*Lecture : le charbon a la puissance médiane la plus élevée, le solaire la plus faible ; l'échelle verticale est logarithmique.*
 
 ## Limites
 
-- 
-- 
+- L'année de mise en service manque pour 50,1 % des centrales, et la production 2019 pour 72,4 % (elle n'existe que pour les États-Unis).
+- La base est une compilation non aléatoire publiée en 2021 : elle décrit les centrales recensées, pas nécessairement tout le parc réel. L'Afrique n'a que 631 centrales (1,8 % des lignes).
+- Les tests montrent des associations, pas des causes ; l'ANOVA est à interpréter avec prudence (distribution très asymétrique, variances inégales) et ne dit pas quels combustibles diffèrent.
 
 ## Répartition du travail
 
-*En équipe : qui a fait quoi (parties du notebook, README, relecture). Chacun doit pouvoir expliquer tout le notebook.*
+Projet réalisé seul.
 
 ## Usage de l'IA
 
-*Outils utilisés (ChatGPT, Claude, Copilot…), ce que vous leur avez demandé, pour quelle partie, et ce que vous avez gardé ou modifié. Si vous n'en avez pas utilisé, écrivez-le.*
+J'ai utilisé **Claude** (Anthropic), assistant IA, pendant tout le projet. Voici ce que je lui ai demandé et ce que j'en ai fait :
+- **Comprendre** les notions du cours (types de variables, Q-Q plot, ANOVA, khi-deux, taille d'effet, variable confondante).
+- **Organiser le travail** : plan des 7 parties, workflow Git (branches, Draft PR, fusion).
+- **Code** : Claude m'a fourni le code des deux tests de la partie 5 (ANOVA, Kruskal-Wallis, khi-deux) et plusieurs corrections de code (conversion en catégories, graphique en échelle logarithmique, affichage des tableaux avec `display`).
+- **Relecture** : Claude a relu mon notebook, vérifié mes chiffres et signalé des erreurs, que j'ai corrigées (par exemple l'effectif analysé du test 2, 34 936 et non 34 932).
+- **Interprétations :** Claude m'a donné les chiffres des tests, des repères (taille d'effet) et des questions pour guider mes conclusions ; **[À CONFIRMER PAR VOUS : indiquez ce que vous avez rédigé vous-même et ce que l'IA a reformulé ou corrigé dans les conclusions]**.
 
 ## Sources
 
-- Données : *la citation donnée en bas de la fiche du jeu*
-- Code repris d'un site ou d'un tutoriel : *lien, et partie du notebook concernée*
+- Données : Global Energy Observatory, Google, KTH Royal Institute of Technology in Stockholm, Enipedia, World Resources Institute. *Global Power Plant Database*, 2021. https://github.com/wri/global-power-plant-database. Licence CC BY 4.0.
+- Code : tests de la partie 5 fournis par Claude (assistant IA) ; le reste vient du modèle du cours.
